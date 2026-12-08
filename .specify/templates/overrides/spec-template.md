@@ -11,10 +11,10 @@
 ## User Scenarios & Testing *(mandatory)*
 
 <!--
-  Project rules (constitution v3.x): acceptance criteria are Gherkin blocks. Gherkin keywords in
+  Project rules (see .specify/memory/constitution.md): acceptance criteria are Gherkin blocks. Gherkin keywords in
   English; on-screen text quoted exactly as shown on the site, in Spanish. Describe what the host
-  sees and does: no file, function or CSS names. Every Scenario becomes an automated test
-  written before the code (TDD).
+  sees and does: no file, function or CSS names. Every Scenario becomes one end-to-end test
+  with the same name, written before the code.
 -->
 
 <!--

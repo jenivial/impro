@@ -6,9 +6,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **Improbando** is a static website that helps a host run improv practice sessions. The host enters the participants, the site draws a game that fits that number of people, shows that game's interactive helper, scores each scene and runs eliminations and the final.
 
-The first version (Phase 1: plain HTML/CSS/JS) is built and live. The project rules are in **`.specify/memory/constitution.md`**, which overrides this file if they disagree. Read it before planning any change. In short: TDD for all new or changed code, keep dependencies to a minimum, the simplest design that works, the site must work offline on show day, and the spec changes before the code.
+The first version (plain HTML/CSS/JS) is built and live. The project rules are in **`.specify/memory/constitution.md`**, which overrides this file if they disagree. Read it before planning any change. In short: test-first with end-to-end tests only (no unit tests), keep dependencies to a minimum, the simplest design that works, the site must work offline on show day, and the spec changes before the code.
 
-**Planned direction (Phase 2, each step its own spec):** migrate to .NET with Blazor WebAssembly as an offline-capable web app (PWA) on Azure Static Web Apps, with a .NET Azure Functions API, then add a database (chosen in its spec) and optional registration with consent rules (Ley 1581). Until the migration spec is merged, Phase 1 rules apply, and Phase 1 code must not add structure "to prepare for .NET".
+**Planned direction:** `ROADMAP.md` lists the upcoming features in order (end-to-end tests and CI, the motor generator, the .NET Blazor WebAssembly migration on Azure Static Web Apps, an Azure Functions backend with a database, then optional registration). Each entry becomes the input for `/speckit-specify` when it's next; it isn't a spec yet. Until the migration spec is merged, the current-platform rules apply, and code must not add structure "to prepare for .NET".
 
 ## Source-of-truth documents
 
@@ -19,7 +19,7 @@ If the code ever disagrees with these documents, the documents win. Never invent
 - `docs/FLUJO-SESION.md`: session flow, how games and players are drawn, edge cases, and the **"Decisiones pendientes"** (open decisions). Until the user settles those, use the assumptions marked "Supuesto" and tell the user which ones you used.
 - `docs/DISENO.md`: visual identity (colours as CSS variables, Anton and Poppins fonts with Impact and system-ui fallbacks) and the 10 screens.
 
-## Hard technical constraints (Phase 1)
+## Hard technical constraints (current platform)
 
 - Plain HTML, CSS and JS only. No frameworks, no build step, no server, and no npm dependencies at runtime.
 - **Classic `<script>` tags, not ES modules**, so the site works when `index.html` is opened from `file://` with a double-click. Share code through one global namespace (`Impro`), so script load order in `index.html` matters.
@@ -46,12 +46,13 @@ Draw rules that are easy to get wrong:
 
 - Run: open `index.html` directly in a browser. If the browser blocks something, serve the folder with `python3 -m http.server` or `npx serve`.
 - Tests: `node tests/scoring.test.js` and `node tests/session.test.js` (plain Node `assert`, no dependencies). Each file is its own runner, so to run one case, comment out the others or filter by name inside the file.
-- TDD is mandatory: write the test, run it and see it fail, then write the code. Screen tests use Playwright as a development-only tool (not set up yet; it's planned as its own feature together with the GitHub Actions CI workflow and branch protection on `main`). v1 screens have no UI tests yet: before changing a screen, add tests for its current behaviour first.
+- Testing is **end-to-end only**, test-first. Every Gherkin scenario becomes one Playwright test (JavaScript, development-only) with the same name, written and seen to fail before the code. Tests find elements only by role and accessible name, label or visible Spanish text, never by CSS class, id or internal names, so the same suite also runs against the future .NET site. The random draw needs a fixed-seed test mode. Don't write unit tests.
+- Playwright isn't set up yet. It's the first feature to build, together with the GitHub Actions CI workflow and branch protection on `main`. That feature replaces the v1 Node tests above with end-to-end tests and then deletes them. v1 screens have no end-to-end tests yet: before changing a screen, add tests for its current behaviour first.
 - The site is published with GitHub Pages from the `main` branch root (https://jenivial.github.io/impro/). `.nojekyll` makes Pages serve the files as they are.
 
 ## Spec-driven workflow (Spec Kit)
 
 New features are built with GitHub Spec Kit (`specify` CLI; `.specify/` holds the templates and the constitution, and `.claude/skills/speckit-*` holds the commands). For each feature the order is `/speckit-specify` → `/speckit-clarify` → `/speckit-plan` → `/speckit-tasks` → `/speckit-analyze` → `/speckit-implement` → `/speckit-converge` (repeat implement and converge until it reports converged). Each feature gets a numbered branch and its files go in `specs/NNN-name/`. A spec describes only the change being made, not the whole site.
 
-- Project templates in `.specify/templates/overrides/` replace Spec Kit's defaults. `spec-template.md` writes acceptance criteria as Gherkin blocks (English keywords, on-screen text quoted in Spanish). `tasks-template.md` makes test tasks mandatory and puts them before the code they cover.
-- Work is tracked on a Kanban board with one feature in progress at a time. A feature is done when it meets the Definition of Done in the constitution: every scenario has a passing test, converge says it's done, CI is green, it's been checked at 360 px and offline, the docs are updated, and it's merged and deployed.
+- Project templates in `.specify/templates/overrides/` replace Spec Kit's defaults. `spec-template.md` writes acceptance criteria as Gherkin blocks (English keywords, on-screen text quoted in Spanish). `tasks-template.md` makes end-to-end test tasks mandatory, one per scenario, before the code they cover.
+- Work is tracked on a Kanban board with one feature in progress at a time. A feature is done when it meets the Definition of Done in the constitution: every scenario has a passing end-to-end test, converge says it's done, CI is green, it's been checked at 360 px and offline, the docs are updated, and it's merged and deployed.

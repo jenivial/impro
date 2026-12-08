@@ -9,7 +9,7 @@ description: "Task list template for feature implementation"
 
 **Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
 
-**Tests**: MANDATORY (constitution, Principle III — TDD). Every Gherkin Scenario in spec.md gets a test task, placed before the implementation task it covers. Each test task ends with running the test and confirming it FAILS (red) before implementation starts.
+**Tests**: MANDATORY and END-TO-END ONLY (constitution, Principle III). Every Gherkin Scenario in spec.md gets one Playwright end-to-end test task with the same name as the Scenario, placed before the implementation task it covers. Each test task ends with running the test and confirming it FAILS (red) before implementation starts. No unit tests. Tests find elements only by role/accessible name, label or visible Spanish text.
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 
@@ -21,8 +21,8 @@ description: "Task list template for feature implementation"
 
 ## Path Conventions
 
-- **Phase 1 (current static site)**: logic in `js/`, per-game helpers in `js/helpers/`, logic tests in `tests/*.test.js` (Node `assert`), screen tests with Playwright (dev-only) as defined in plan.md
-- **Phase 2 (.NET on Azure)**: follow the solution layout defined by the migration plan (Blazor WebAssembly app, Azure Functions API, MSTest projects)
+- **Current platform (static site)**: logic in `js/`, per-game helpers in `js/helpers/`, end-to-end tests with Playwright (dev-only) in the folder defined in plan.md
+- **After the .NET migration**: follow the solution layout defined by the migration plan (Blazor WebAssembly app, Azure Functions API); the same Playwright suite runs against it
 - Every test task names the Gherkin Scenario it covers, e.g. `[US1] Test "Scenario: …" in tests/…`
 
 <!--
@@ -83,8 +83,8 @@ Examples of foundational tasks (adjust based on your project):
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T010 [P] [US1] Test for Scenario "[name]" in tests/[name].test.js — run it, confirm it FAILS
-- [ ] T011 [P] [US1] Screen test for Scenario "[name]" (Playwright) — run it, confirm it FAILS
+- [ ] T010 [P] [US1] End-to-end test "[Scenario name]" (Playwright) — run it, confirm it FAILS
+- [ ] T011 [P] [US1] End-to-end test "[Scenario Outline name]" with one case per Examples row — run it, confirm it FAILS
 
 ### Implementation for User Story 1
 
