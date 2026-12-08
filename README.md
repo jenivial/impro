@@ -38,9 +38,11 @@ Nace del curso Bases de la impro 2 y de la presentación del sábado 12 de dicie
 │   ├── state.js        estado de la sesión y localStorage
 │   ├── session.js      sorteo de juego, rondas, eliminación y final
 │   ├── scoring.js      cálculo de puntajes
+│   ├── ui.js           utilidades de interfaz, temporizadores y confirmaciones
 │   ├── helpers/        una ayuda interactiva por juego
 │   └── app.js          navegación y arranque
 ├── assets/             logo y recursos opcionales
+├── tests/              pruebas de scoring.js y session.js con Node
 └── docs/
     ├── JUEGOS.md       reglas y datos de cada juego
     ├── PUNTAJES.md     sistema de votación y ranking
@@ -62,3 +64,6 @@ Nace del curso Bases de la impro 2 y de la presentación del sábado 12 de dicie
 
 1. Abrir `index.html` en el navegador.
 2. Si algo no funciona por restricciones del navegador, servir la carpeta con `npx serve` o `python3 -m http.server`.
+3. Pruebas: `node tests/scoring.test.js` y `node tests/session.test.js`.
+
+Publicado en GitHub Pages: https://jenivial.github.io/impro/

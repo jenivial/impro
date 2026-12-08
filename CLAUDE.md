@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **Improbando** is a static website that helps a host run improv practice sessions. The host enters the participants, the site draws a game that fits that number of people, shows that game's interactive helper, scores each scene and runs eliminations and the final.
 
-Right now the repo holds only the specification documents. No code has been written yet. `PROMPT.md` is the build brief: read it and the other docs **in full** before writing code. It also lays out a staged build plan; review each stage before starting the next.
+The first version is built. `PROMPT.md` is the original build brief, and its acceptance criteria are still the checklist for changes.
 
 ## Source-of-truth documents
 
@@ -25,13 +25,14 @@ If the code ever disagrees with these documents, the documents win. Never invent
 - Every visible string is in Colombian Spanish (español de Colombia). Show decimals with a comma and at most one decimal place (4,5; a 4.1666… average shows as 4,2). A `null` average shows as a dash.
 - Design mobile-first for a 360 px wide screen. Buttons are at least 48 px tall. Each screen has one primary action, in red. Timers must not rely on colour alone to convey state.
 
-## Architecture (planned, per README/PROMPT)
+## Architecture
 
 - `js/games.js`: static game data built from the `JUEGOS.md` table (`{id, nombre, tipo: normal|eliminacion|final, jugadores, apoyo, ayuda}`).
-- `js/state.js`: the session object (participants, scenes, `fase: rondas|eliminacion|final|cerrada`) and saving it to `localStorage`.
-- `js/session.js` and `js/scoring.js`: **pure logic with no DOM access**, so Node can test them. `session.js` handles the game and player draw, rounds, eliminations and the final. `scoring.js` handles grades, averages and the ranking. These files must also run under Node, for example by exporting through `module.exports` when it exists.
-- `js/helpers/`: one interactive helper per game, keyed by the game's `ayuda` field.
-- `js/app.js`: navigation and startup.
+- `js/state.js`: holds the current session (`Impro.state.sesion`) and reads and writes it in `localStorage`, falling back to memory when storage is unavailable. It also keeps the editable Géneros and Famosos lists.
+- `js/session.js` and `js/scoring.js`: **pure logic with no DOM access**, so Node can test them. `session.js` handles the game and player draw, rounds, eliminations and the final. `scoring.js` handles grades, averages and the ranking. Both files attach to `globalThis.Impro` and also export through `module.exports`, so they run under Node. The session object is a plain JSON-serialisable value that these functions change in place. Its fields: participants, scenes (`tipo: normal|eliminacion|final`), `fase: rondas|eliminacion|final|cerrada`, `actual` (the drawn game that hasn't been graded yet), `duelo` and `final`. `rondasDesdeEliminacion` counts the rounds since the last elimination, and `calcularFase` derives the next phase from it.
+- `js/ui.js`: a small `h(tag, attrs, children)` DOM builder, the 3-second countdown and scene timer, an in-page confirm dialog (no `alert`/`confirm`) and toasts. `ui.alSalir(fn)` registers cleanup, such as stopping timers, that runs when the screen changes.
+- `js/helpers/`: one interactive helper per game, registered as `Impro.helpers[ayuda] = function (container, ctx)`. `ctx` holds `jugadores`/`apoyo` (display names), `modo` (`sesion`|`practica`), plus `onEliminar` (Preguntas) and `turno` (Monólogo). The library and the session screens use the same helpers.
+- `js/app.js`: every screen lives in a `pantallas` map, and `ir(nombre, params)` clears `#app` and re-renders the named screen from the session state. After each change, call `st.guardar()` before navigating.
 
 Draw rules that are easy to get wrong:
 - Only `normal` games are eligible. Preguntas is reserved for eliminations and Monólogo for the final.
@@ -42,4 +43,5 @@ Draw rules that are easy to get wrong:
 ## Commands
 
 - Run: open `index.html` directly in a browser. If the browser blocks something, serve the folder with `python3 -m http.server` or `npx serve`.
-- Tests (to be written): `node tests/scoring.test.js`, using the cases from `PUNTAJES.md`. Add a matching Node test for `session.js` as well.
+- Tests: `node tests/scoring.test.js` and `node tests/session.test.js` (plain Node `assert`, no dependencies). Each file is its own runner, so to run one case, comment out the others or filter by name inside the file.
+- The site is published with GitHub Pages from the `main` branch root (https://jenivial.github.io/impro/). `.nojekyll` makes Pages serve the files as they are.
