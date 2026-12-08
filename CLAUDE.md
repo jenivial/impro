@@ -45,3 +45,7 @@ Draw rules that are easy to get wrong:
 - Run: open `index.html` directly in a browser. If the browser blocks something, serve the folder with `python3 -m http.server` or `npx serve`.
 - Tests: `node tests/scoring.test.js` and `node tests/session.test.js` (plain Node `assert`, no dependencies). Each file is its own runner, so to run one case, comment out the others or filter by name inside the file.
 - The site is published with GitHub Pages from the `main` branch root (https://jenivial.github.io/impro/). `.nojekyll` makes Pages serve the files as they are.
+
+## Spec-driven workflow (Spec Kit)
+
+New features are built with GitHub Spec Kit (`specify` CLI; `.specify/` holds the templates and the constitution, and `.claude/skills/speckit-*` holds the commands). The order is `/speckit-constitution` (once per project), then for each feature `/speckit-specify` → `/speckit-clarify` → `/speckit-plan` → `/speckit-tasks` → `/speckit-analyze` → `/speckit-implement` → `/speckit-converge` (repeat implement and converge until it reports converged). Each feature gets a numbered branch and its files go in `specs/NNN-name/`. A spec describes only the change being made, not the whole site. `.specify/memory/constitution.md` holds the project-wide rules once it's written.
