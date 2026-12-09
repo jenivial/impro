@@ -22,7 +22,7 @@ El host toca **"Juego aleatorio"**.
 - Si el interruptor de público está desactivado, también debe alcanzar para el apoyo: `jugadores + apoyo ≤ participantes activos`.
 - Ejemplos con el público activado:
   - 2 participantes: Completa la frase, Géneros, Jeringonsa y normal, Más menos otra.
-  - 3 participantes: los anteriores y Abecedario.
+  - 3 participantes: los anteriores, Abecedario y Papelitos en el piso.
   - 4 participantes: los anteriores, Cuadrado holandés, Doblaje, Freeze, Objeción y Tostadora.
   - 5 o más: todos los juegos normales, incluidos Ascensor y Famosos.
 
@@ -89,3 +89,4 @@ Marcadas como supuestos en los documentos. Confirmar antes de la presentación:
 4. Si la nota de una escena se asigna a todos los que jugaron, también a los reemplazos de Abecedario y Objeción.
 5. Quién decide cuándo entra el siguiente improvisador en Ascensor.
 6. El orden exacto de las parejas en Cuadrado holandés.
+7. De dónde salen las frases de Papelitos en el piso cuando no hay público que las escriba (se propone un banco de frases editable en el sitio).

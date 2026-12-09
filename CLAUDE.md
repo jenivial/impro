@@ -12,7 +12,7 @@ The first version is built. `PROMPT.md` is the original build brief, and its acc
 
 If the code ever disagrees with these documents, the documents win. Never invent game rules.
 
-- `docs/JUEGOS.md`: rules and data for the 14 games (id, type, players, support people, helper). The summary table there maps directly to the game objects in `js/games.js`.
+- `docs/JUEGOS.md`: rules and data for the 15 games (id, type, players, support people, helper). The summary table there maps directly to the game objects in `js/games.js`.
 - `docs/PUNTAJES.md`: scoring. A scene's grade is `(público + host) / 2`. A person's score is the **average** of their scene grades, not the sum. Preguntas is never graded. Includes the required test cases.
 - `docs/FLUJO-SESION.md`: session flow, how games and players are drawn, edge cases, and the **"Decisiones pendientes"** (open decisions). Until the user settles those, use the assumptions marked "Supuesto" and tell the user which ones you used.
 - `docs/DISENO.md`: visual identity (colours as CSS variables, Anton and Poppins fonts with Impact and system-ui fallbacks) and the 10 screens.
@@ -28,7 +28,7 @@ If the code ever disagrees with these documents, the documents win. Never invent
 ## Architecture
 
 - `js/games.js`: static game data built from the `JUEGOS.md` table (`{id, nombre, tipo: normal|eliminacion|final, jugadores, apoyo, ayuda}`).
-- `js/state.js`: holds the current session (`Impro.state.sesion`) and reads and writes it in `localStorage`, falling back to memory when storage is unavailable. It also keeps the editable Géneros and Famosos lists.
+- `js/state.js`: holds the current session (`Impro.state.sesion`) and reads and writes it in `localStorage`, falling back to memory when storage is unavailable. It also keeps the editable Géneros, Famosos and Papelitos phrase lists.
 - `js/session.js` and `js/scoring.js`: **pure logic with no DOM access**, so Node can test them. `session.js` handles the game and player draw, rounds, eliminations and the final. `scoring.js` handles grades, averages and the ranking. Both files attach to `globalThis.Impro` and also export through `module.exports`, so they run under Node. The session object is a plain JSON-serialisable value that these functions change in place. Its fields: participants, scenes (`tipo: normal|eliminacion|final`), `fase: rondas|eliminacion|final|cerrada`, `actual` (the drawn game that hasn't been graded yet), `duelo` and `final`. `rondasDesdeEliminacion` counts the rounds since the last elimination, and `calcularFase` derives the next phase from it.
 - `js/ui.js`: a small `h(tag, attrs, children)` DOM builder, the 3-second countdown and scene timer, an in-page confirm dialog (no `alert`/`confirm`) and toasts. `ui.alSalir(fn)` registers cleanup, such as stopping timers, that runs when the screen changes.
 - `js/helpers/`: one interactive helper per game, registered as `Impro.helpers[ayuda] = function (container, ctx)`. `ctx` holds `jugadores`/`apoyo` (display names), `modo` (`sesion`|`practica`), plus `onEliminar` (Preguntas) and `turno` (Monólogo). The library and the session screens use the same helpers.

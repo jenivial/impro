@@ -110,6 +110,16 @@
       ]
     },
     {
+      id: 'papelitos-en-el-piso', nombre: 'Papelitos en el piso', tipo: 'normal', jugadores: 3, apoyo: 0, ayuda: 'papelitos',
+      reglas: [
+        ['Participantes', 'Tres improvisadores.'],
+        ['Preparación', 'Antes del juego, el público escribe frases en papelitos. Los papelitos se dejan en el piso de la escena.'],
+        ['Cómo se juega', 'Se da un motor y la escena inicia. A medida que se va creando la escena, los improvisadores deben incluir en ella las frases de los papelitos. Por ejemplo, pueden decir "como mi madre siempre decía", levantar un papelito y leer exactamente lo que dice.'],
+        ['Recomendaciones', 'Intentar incluir en la escena lo que dicen los papelitos y darle un sentido a la historia.'],
+        ['Final', 'El juego tiene un tiempo definido por el host y termina cuando este se cumple.']
+      ]
+    },
+    {
       id: 'tostadora', nombre: 'Tostadora', tipo: 'normal', jugadores: 4, apoyo: 0, ayuda: 'tostadora',
       reglas: [
         ['Participantes', 'Cuatro improvisadores.'],

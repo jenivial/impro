@@ -127,7 +127,7 @@ Nota de la escena: 4,5          [ GUARDAR ]
 
 ### 10. Biblioteca
 
-- Lista de los 14 juegos en tarjetas con el número de jugadores.
+- Lista de los 15 juegos en tarjetas con el número de jugadores.
 - Al abrir un juego: reglas y ayuda interactiva, sin sesión y sin puntajes. Se pueden escribir nombres a mano para practicar.
 
 ## Componentes

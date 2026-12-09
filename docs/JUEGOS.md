@@ -32,6 +32,7 @@ Los juegos van ordenados alfabéticamente, salvo Preguntas (la eliminación) y M
 | `jeringonsa` | Jeringonsa y normal | normal | 2 | 0 | Indicador de idioma |
 | `mas-menos-otra` | Más, menos, otra | normal | 2 | 0 | Botones y ejemplos |
 | `objecion` | Objeción | normal | 4 | 0 | Botones de objeción |
+| `papelitos-en-el-piso` | Papelitos en el piso | normal | 3 | 0 | Contador de papelitos y banco de frases para practicar |
 | `tostadora` | Tostadora | normal | 4 | 0 | Indicador de pie o agachados |
 | `preguntas` | Preguntas | eliminación | 2 | 0 | Temporizador de 3 s y motivos |
 | `monologo` | Monólogo | final | 1 | 0 | Temporizador y recordatorios |
@@ -165,6 +166,18 @@ Los juegos van ordenados alfabéticamente, salvo Preguntas (la eliminación) y M
 - **Ayuda en el sitio:**
   - Botón "Objeción" que pide elegir quién objeta y a quién.
   - Botones "Aceptar" y "Denegar". Si se acepta, intercambia a las dos personas y lo registra.
+
+## Papelitos en el piso
+
+- **Participantes:** tres improvisadores.
+- **Preparación:** antes del juego, el público escribe frases en papelitos. Los papelitos se dejan en el piso de la escena.
+- **Cómo se juega:** se da un motor y la escena inicia. A medida que se va creando la escena, los improvisadores deben incluir en ella las frases de los papelitos. Por ejemplo, pueden decir "como mi madre siempre decía", levantar un papelito y leer exactamente lo que dice.
+- **Recomendaciones:** intentar incluir en la escena lo que dicen los papelitos y darle un sentido a la historia.
+- **Final:** el juego tiene un tiempo definido por el host y termina cuando este se cumple.
+- **Ayuda en el sitio (propuesta):**
+  - Contador de papelitos leídos: el host suma uno cada vez que se lee un papelito.
+  - Para practicar sin público: banco editable de frases que se pueden sortear y mostrar una por una, para escribirlas en papelitos antes de empezar.
+  - Recordatorio de las recomendaciones.
 
 ## Tostadora
 

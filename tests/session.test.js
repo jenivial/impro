@@ -31,11 +31,11 @@ prueba('2 participantes con público: Completa la frase, Géneros, Jeringonsa y 
 prueba('2 participantes sin público: Completa la frase deja de salir', function () {
   assert.deepStrictEqual(ids(S.juegosPosibles(sesionCon(2, false))), ['generos', 'jeringonsa', 'mas-menos-otra']);
 });
-prueba('3 participantes: se suma Abecedario', function () {
-  assert.deepStrictEqual(ids(S.juegosPosibles(sesionCon(3))), ['abecedario', 'completa-la-frase', 'generos', 'jeringonsa', 'mas-menos-otra']);
+prueba('3 participantes: se suman Abecedario y Papelitos en el piso', function () {
+  assert.deepStrictEqual(ids(S.juegosPosibles(sesionCon(3))), ['abecedario', 'completa-la-frase', 'generos', 'jeringonsa', 'mas-menos-otra', 'papelitos-en-el-piso']);
 });
 prueba('4 participantes: se suman Cuadrado holandés, Doblaje, Freeze, Objeción y Tostadora', function () {
-  assert.strictEqual(S.juegosPosibles(sesionCon(4)).length, 10);
+  assert.strictEqual(S.juegosPosibles(sesionCon(4)).length, 11);
   assert.ok(ids(S.juegosPosibles(sesionCon(4))).indexOf('freeze') !== -1);
 });
 prueba('4 sin público: Freeze (4 + 3) no sale; Completa la frase (2 + 2) sí', function () {
@@ -43,9 +43,9 @@ prueba('4 sin público: Freeze (4 + 3) no sale; Completa la frase (2 + 2) sí', 
   assert.ok(p.indexOf('freeze') === -1);
   assert.ok(p.indexOf('completa-la-frase') !== -1);
 });
-prueba('5 o más: todos los juegos normales (12), nunca Preguntas ni Monólogo', function () {
+prueba('5 o más: todos los juegos normales (13), nunca Preguntas ni Monólogo', function () {
   var p = ids(S.juegosPosibles(sesionCon(7)));
-  assert.strictEqual(p.length, 12);
+  assert.strictEqual(p.length, 13);
   assert.ok(p.indexOf('preguntas') === -1 && p.indexOf('monologo') === -1);
 });
 prueba('7 sin público: Freeze necesita 7 y sí sale', function () {

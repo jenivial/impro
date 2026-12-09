@@ -24,7 +24,7 @@ Hago parte de un grupo del curso Bases de la impro 2, de la escuela Improbando. 
 Lee estos archivos completos antes de escribir código:
 
 - `README.md`: alcance de la primera versión, tecnología y estructura de carpetas.
-- `docs/JUEGOS.md`: fuente de verdad de las reglas y los datos de los 14 juegos, incluidas las ayudas que debe tener cada uno.
+- `docs/JUEGOS.md`: fuente de verdad de las reglas y los datos de los 15 juegos, incluidas las ayudas que debe tener cada uno.
 - `docs/PUNTAJES.md`: sistema de votación, cálculo de notas, ranking, eliminación y final.
 - `docs/FLUJO-SESION.md`: recorrido de la sesión, reglas del sorteo, casos límite y decisiones pendientes.
 - `docs/DISENO.md`: colores, tipografías, pantallas y componentes.
