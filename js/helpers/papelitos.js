@@ -1,4 +1,4 @@
-/* Papelitos en el piso: contador de papelitos leídos, banco editable de frases para practicar sin público y recordatorio. */
+/* Papelitos en el piso: recordatorio para la escena y banco editable de frases para practicar sin público. */
 (function () {
   'use strict';
   var ui = window.Impro.ui, h = ui.h;
@@ -15,7 +15,7 @@
 
   window.Impro.helpers.papelitos = function (cont) {
     var lista = window.Impro.state.leerLista('papelitos', POR_DEFECTO);
-    var leidos = 0, usadas = [], actual = null;
+    var usadas = [], actual = null;
 
     function sacarFrase() {
       var quedan = lista.filter(function (f) { return usadas.indexOf(f) === -1; });
@@ -27,14 +27,6 @@
 
     function render() {
       ui.vaciar(cont);
-      cont.appendChild(h('div', { class: 'grande-caja', 'aria-live': 'polite' }, [
-        h('div', { class: 'etiqueta' }, 'Papelitos leídos'),
-        h('div', { class: 'grande-texto' }, String(leidos))
-      ]));
-      cont.appendChild(h('div', { class: 'acciones' }, [
-        ui.boton('+1 papelito leído', function () { leidos++; render(); }, 'btn-amarillo btn-grande'),
-        leidos ? ui.boton('Restar uno', function () { leidos--; render(); }, 'btn-chico') : null
-      ]));
       cont.appendChild(h('p', { class: 'estado-escena' }, [h('strong', null, 'Recuerden: '), 'incluyan en la escena lo que dicen los papelitos y denle un sentido a la historia.']));
 
       cont.appendChild(h('details', { class: 'editar-lista' }, [
